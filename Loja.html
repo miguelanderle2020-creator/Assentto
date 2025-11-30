@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assentto - Educação Financeira</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      color: #333;
+    }
+    header {
+      background: #1e1e1e;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    nav {
+      background: #333;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .banner {
+      background: #0077ff;
+      color: white;
+      padding: 60px;
+      text-align: center;
+      font-size: 2rem;
+    }
+    .produtos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .produto {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+    .produto:hover {
+      transform: translateY(-5px);
+    }
+    .imagem-container {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 15px;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+    .produto img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 20px;
+      background: #0077ff;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .btn:hover {
+      background: #0055cc;
+    }
+    .precos {
+      margin: 10px 0;
+      flex-grow: 1;
+    }
+    .preco-original {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #333;
+    }
+    .preco-desconto {
+      color: #2ecc71;
+      font-weight: bold;
+    }
+    .preco-acrescimo {
+      color: #e74c3c;
+      font-weight: bold;
+    }
+    .info-calc {
+      font-size: 0.85rem;
+      color: #666;
+      margin-top: 5px;
+    }
+    .tabela-precos {
+      width: 90%;
+      max-width: 1000px;
+      margin: 40px auto;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .tabela-precos th {
+      background: #0077ff;
+      color: white;
+      padding: 15px;
+      text-align: left;
+    }
+    .tabela-precos td {
+      padding: 12px 15px;
+      border-bottom: 1px solid #eee;
+    }
+    .tabela-precos tr:last-child td {
+      border-bottom: none;
+    }
+    .tabela-precos tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+    .calculos {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .calculos h2 {
+      color: #0077ff;
+      border-bottom: 2px solid #0077ff;
+      padding-bottom: 10px;
+    }
+    .formula {
+      background: #f9f9f9;
+      padding: 15px;
+      border-left: 4px solid #0077ff;
+      margin: 15px 0;
+    }
+
+    /* Responsividade */
+    @media (max-width: 1024px) {
+      .produtos {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .produtos {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Assentto</h1>
+    <p>Conforto e Educação Financeira</p>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#produtos">Produtos</a>
+    <a href="#tabela">Tabela de Preços</a>
+    <a href="#calculos">Cálculos</a>
+    <a href="#sobre">Sobre</a>
+  </nav>
+
+  <div class="banner" id="home">
+    Bem-vindo à nossa loja! Preços incríveis e qualidade garantida.
+  </div>
+
+  <section class="produtos" id="produtos">
+    <div class="produto">
+      <div class="imagem-container">
+        <img src="https://www.comfy.com.br/media/catalog/product/c/a/cadeira_de_escrito_rio_comfy_ergofull_tela_mesh_preta_base_alumi_nio_brac_o_3d_1.webp" alt="Cadeira Ergonômica">
+      </div>
+      <h3>Cadeira Ergonômica</h3>
+      <p>Cadeira de escritório com ajuste de altura e apoio lombar.</p>
+      <div class="precos">
+        <div class="preco-original">R$ 450,00</div>
+        <div class="preco-desconto">À vista: R$ 405,00</div>
+        <div class="preco-acrescimo">A prazo: R$ 495,00</div>
+      </div>
+      <div class="info-calc">Desconto: 10% | Acréscimo: 10%</div>
+      <button class="btn">Comprar</button>
+    </div>
+
+    <div class="produto">
+      <div class="imagem-container">
+        <img src="https://cidadedosmoveis.com.br/cdn/shop/files/cadeira_luis_xv_entalhada_capuccino_marrom_522x_crop_center.jpg?v=1712260063" alt="Cadeira Rústica">
+      </div>
+      <h3>Cadeira Rústica</h3>
+      <p>Cadeira de madeira com design rústico para ambientes internos.</p>
+      <div class="precos">
+        <div class="preco-original">R$ 320,00</div>
+        <div class="preco-desconto">À vista: R$ 288,00</div>
+        <div class="preco-acrescimo">A prazo: R$ 352,00</div>
+      </div>
+      <div class="info-calc">Desconto: 10% | Acréscimo: 10%</div>
+      <button class="btn">Comprar</button>
+    </div>
+
+    <div class="produto">
+      <div class="imagem-container">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCthl60ZO7sFvhSK0aq4zv6fzy0hzanAZ0DqBkkNrG_Z1fMuIbVgyYW0z6DKGMagiQymY&usqp=CAU" alt="Cadeira de Balanço">
+      </div>
+      <h3>Cadeira de Balanço</h3>
+      <p>Cadeira de balanço em madeira maciça para relaxamento.</p>
+      <div class="precos">
+        <div class="preco-original">R$ 580,00</div>
+        <div class="preco-desconto">À vista: R$ 522,00</div>
+        <div class="preco-acrescimo">A prazo: R$ 638,00</div>
+      </div>
+      <div class="info-calc">Desconto: 10% | Acréscimo: 10%</div>
+      <button class="btn">Comprar</button>
+    </div>
+
+    <div class="produto">
+      <div class="imagem-container">
+        <img src="https://media.pichau.com.br/media/catalog/product/cache/2f958555330323e505eba7ce930bdf27/t/g/tgt-hrtc-bl023.jpg" alt="Cadeira Gamer">
+      </div>
+      <h3>Cadeira Gamer</h3>
+      <p>Cadeira gamer com ajustes múltiplos e apoio para lombar.</p>
+      <div class="precos">
+        <div class="preco-original">R$ 890,00</div>
+        <div class="preco-desconto">À vista: R$ 801,00</div>
+        <div class="preco-acrescimo">A prazo: R$ 979,00</div>
+      </div>
+      <div class="info-calc">Desconto: 10% | Acréscimo: 10%</div>
+      <button class="btn">Comprar</button>
+    </div>
+
+    <div class="produto">
+      <div class="imagem-container">
+        <img src="https://images.tcdn.com.br/img/img_prod/1037887/cadeira_de_praia_alta_aco_mor_103485_1_368edab7d386a2abf1f393f39984c392.jpg" alt="Cadeira de Praia">
+      </div>
+      <h3>Cadeira de Praia</h3>
+      <p>Cadeira dobrável para praia, camping e atividades ao ar livre.</p>
+      <div class="precos">
+        <div class="preco-original">R$ 120,00</div>
+        <div class="preco-desconto">À vista: R$ 108,00</div>
+        <div class="preco-acrescimo">A prazo: R$ 132,00</div>
+      </div>
+      <div class="info-calc">Desconto: 10% | Acréscimo: 10%</div>
+      <button class="btn">Comprar</button>
+    </div>
+
+    <div class="produto">
+      <div class="imagem-container">
+        <img src="https://moldd.com.br/wp-content/uploads/2024/01/Cadeira-Basica-site-1.png.webp" alt="Cadeira Básica">
+      </div>
+      <h3>Cadeira Básica</h3>
+      <p>Cadeira simples e versátil para uso doméstico e comercial.</p>
+      <div class="precos">
+        <div class="preco-original">R$ 85,00</div>
+        <div class="preco-desconto">À vista: R$ 76,50</div>
+        <div class="preco-acrescimo">A prazo: R$ 93,50</div>
+      </div>
+      <div class="info-calc">Desconto: 10% | Acréscimo: 10%</div>
+      <button class="btn">Comprar</button>
+    </div>
+  </section>
+
+  <section id="tabela">
+    <h2 style="text-align: center; margin-top: 40px;">Tabela de Preços - Educação Financeira</h2>
+    <table class="tabela-precos">
+      <thead>
+        <tr>
+          <th>Produto</th>
+          <th>Preço Original</th>
+          <th>Preço com Desconto (10%)</th>
+          <th>Preço com Acréscimo (10%)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Cadeira Ergonômica</td>
+          <td>R$ 450,00</td>
+          <td>R$ 405,00</td>
+          <td>R$ 495,00</td>
+        </tr>
+        <tr>
+          <td>Cadeira Rústica</td>
+          <td>R$ 320,00</td>
+          <td>R$ 288,00</td>
+          <td>R$ 352,00</td>
+        </tr>
+        <tr>
+          <td>Cadeira de Balanço</td>
+          <td>R$ 580,00</td>
+          <td>R$ 522,00</td>
+          <td>R$ 638,00</td>
+        </tr>
+        <tr>
+          <td>Cadeira Gamer</td>
+          <td>R$ 890,00</td>
+          <td>R$ 801,00</td>
+          <td>R$ 979,00</td>
+        </tr>
+        <tr>
+          <td>Cadeira de Praia</td>
+          <td>R$ 120,00</td>
+          <td>R$ 108,00</td>
+          <td>R$ 132,00</td>
+        </tr>
+        <tr>
+          <td>Cadeira Básica</td>
+          <td>R$ 85,00</td>
+          <td>R$ 76,50</td>
+          <td>R$ 93,50</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="calculos" id="calculos">
+    <h2>Cálculos Financeiros Utilizados</h2>
+    
+    <div class="formula">
+      <h3>Fórmula para Desconto à Vista (10%)</h3>
+      <p>Preço com Desconto = Preço Original × (1 - Taxa de Desconto)</p>
+      <p>Preço com Desconto = Preço Original × 0,90</p>
+    </div>
+    
+    <div class="formula">
+      <h3>Fórmula para Acréscimo a Prazo (10%)</h3>
+      <p>Preço com Acréscimo = Preço Original × (1 + Taxa de Acréscimo)</p>
+      <p>Preço com Acréscimo = Preço Original × 1,10</p>
+    </div>
+    
+    <h3>Exemplo de Cálculo para Cadeira Básica:</h3>
+    <p><strong>Preço Original:</strong> R$ 85,00</p>
+    <p><strong>Desconto à Vista (10%):</strong> R$ 85,00 × 0,90 = R$ 76,50</p>
+    <p><strong>Acréscimo a Prazo (10%):</strong> R$ 85,00 × 1,10 = R$ 93,50</p>
+    
+    <h3>Observações:</h3>
+    <p>• O desconto de 10% para pagamento à vista incentiva o pagamento imediato.</p>
+    <p>• O acréscimo de 10% para pagamento a prazo reflete o custo do crédito.</p>
+    <p>• Estes cálculos são simplificados para fins educacionais.</p>
+  </section>
+
+  <section id="sobre" style="padding:40px; max-width:800px; margin:auto; font-size:1.1rem; line-height:1.6;">
+    <h2>Sobre a Loja</h2>
+    <p>Esta loja virtual foi criada como parte de um trabalho de Educação Financeira, com o objetivo de aprender, na prática, como funcionam preços, descontos, acréscimos e o cálculo do valor total de uma compra. A ideia é simular uma loja real e aplicar os conteúdos estudados em sala de aula usando situações do dia a dia.</p>
+    <p>Todos os produtos, valores e promoções apresentados aqui são fictícios e servem apenas para fins didáticos. A loja foi planejada para ajudar a compreender como calcular descontos, juros, preços finais e comparar valores de forma clara e organizada.</p>
+    <p>Agradecemos a visita e esperamos que o projeto mostre, de maneira prática, como a Educação Financeira pode ser aplicada em situações reais e no mundo digital!</p>
+  </section>
+
+  <footer style="background:#1e1e1e; color:white; text-align:center; padding:20px; margin-top:20px;">
+    © 2024 Assentto — Trabalho Escolar de Educação Financeira
+  </footer>
+</body>
+</html>
